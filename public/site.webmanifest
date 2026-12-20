@@ -1,0 +1,21 @@
+{
+  "name": "Subpane",
+  "short_name": "Subpane",
+  "description": "Independent software studio building focused web tools.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#08080A",
+  "theme_color": "#08080A",
+  "icons": [
+    {
+      "src": "/logo/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/logo/black-bg-icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
