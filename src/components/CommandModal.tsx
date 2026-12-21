@@ -5,8 +5,7 @@ interface CommandModalProps {
   open: boolean;
   onClose: () => void;
   onCopyEmail: () => void;
-  onOpenLegal: () => void;
-  onOpenPrivacy: () => void;
+  onNavigate: (path: string) => void;
 }
 
 interface CommandItem {
@@ -21,8 +20,7 @@ export function CommandModal({
   open,
   onClose,
   onCopyEmail,
-  onOpenLegal,
-  onOpenPrivacy,
+  onNavigate,
 }: CommandModalProps) {
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
@@ -47,7 +45,7 @@ export function CommandModal({
         label: "Jump to Work",
         hint: "#work",
         action: () => {
-          document.getElementById("work")?.scrollIntoView({ behavior: "smooth" });
+          onNavigate("/#work");
           onClose();
         },
       },
@@ -57,7 +55,7 @@ export function CommandModal({
         label: "Jump to Studio",
         hint: "#studio",
         action: () => {
-          document.getElementById("studio")?.scrollIntoView({ behavior: "smooth" });
+          onNavigate("/#studio");
           onClose();
         },
       },
@@ -67,7 +65,7 @@ export function CommandModal({
         label: "Jump to Recent Log",
         hint: "#log",
         action: () => {
-          document.getElementById("log")?.scrollIntoView({ behavior: "smooth" });
+          onNavigate("/#log");
           onClose();
         },
       },
@@ -77,7 +75,7 @@ export function CommandModal({
         label: "Jump to Contact",
         hint: "#contact",
         action: () => {
-          document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+          onNavigate("/#contact");
           onClose();
         },
       },
@@ -103,25 +101,27 @@ export function CommandModal({
         },
       },
       {
-        id: "action-legal",
+        id: "action-terms",
         group: "Info",
-        label: "Legal notice",
+        label: "Terms of service",
+        hint: "/terms",
         action: () => {
           onClose();
-          onOpenLegal();
+          onNavigate("/terms");
         },
       },
       {
         id: "action-privacy",
         group: "Info",
         label: "Privacy policy",
+        hint: "/privacy",
         action: () => {
           onClose();
-          onOpenPrivacy();
+          onNavigate("/privacy");
         },
       },
     ];
-  }, [onClose, onCopyEmail, onOpenLegal, onOpenPrivacy]);
+  }, [onClose, onCopyEmail, onNavigate]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();

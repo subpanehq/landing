@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { CommandModal } from "./components/CommandModal";
 import { Footer } from "./components/Footer";
-import { InfoModal } from "./components/InfoModal";
 import { Navbar } from "./components/Navbar";
 import {
   OnbreeMarqueeLogo,
@@ -12,11 +11,91 @@ import { ProductRow } from "./components/ProductRow";
 import { Reveal } from "./components/Reveal";
 import { SubpaneWatermark } from "./components/SubpaneWatermark";
 import { PRODUCTS, RECENT_LOG } from "./data/studio";
+import { PrivacyPage } from "./pages/PrivacyPage";
+import { TermsPage } from "./pages/TermsPage";
+
+type RoutePath = "/" | "/privacy" | "/terms";
+
+const ROUTE_META: Record<RoutePath, { title: string; description: string; canonical: string }> = {
+  "/": {
+    title: "Subpane — Independent Software Studio",
+    description:
+      "Subpane is an independent software studio building focused web tools: onbree, slashbill, and paypane.",
+    canonical: "https://subpane.com/",
+  },
+  "/privacy": {
+    title: "Privacy Policy — Subpane",
+    description:
+      "How Subpane collects, uses, stores, and protects personal data on subpane.com and Subpane SSO (sso.subpane.com), including our Google OAuth Limited Use disclosure.",
+    canonical: "https://subpane.com/privacy",
+  },
+  "/terms": {
+    title: "Terms of Service — Subpane",
+    description:
+      "Terms of Service governing access to and use of subpane.com and Subpane SSO (sso.subpane.com).",
+    canonical: "https://subpane.com/terms",
+  },
+};
+
+function normalizePath(pathname: string): RoutePath {
+  const cleaned = pathname.replace(/\/+$/, "") || "/";
+  if (cleaned === "/privacy") return "/privacy";
+  if (cleaned === "/terms") return "/terms";
+  return "/";
+}
 
 export default function App() {
+  const [route, setRoute] = useState<RoutePath>(() => normalizePath(window.location.pathname));
   const [commandOpen, setCommandOpen] = useState(false);
-  const [activeInfo, setActiveInfo] = useState<"legal" | "privacy" | null>(null);
   const [copied, setCopied] = useState(false);
+
+  const navigate = useCallback((target: string) => {
+    const url = new URL(target, window.location.origin);
+    const nextRoute = normalizePath(url.pathname);
+    const nextUrl = `${nextRoute}${url.hash}`;
+    const hash = url.hash.replace(/^#/, "");
+
+    if (window.location.pathname + window.location.hash !== nextUrl) {
+      window.history.pushState({}, "", nextUrl);
+    }
+
+    setRoute(nextRoute);
+
+    if (hash) {
+      window.requestAnimationFrame(() => {
+        window.requestAnimationFrame(() => {
+          document.getElementById(hash)?.scrollIntoView({ behavior: "smooth" });
+        });
+      });
+    } else {
+      window.scrollTo({ top: 0, behavior: "auto" });
+    }
+  }, []);
+
+  // Sync route on browser back/forward
+  useEffect(() => {
+    function onPopState() {
+      setRoute(normalizePath(window.location.pathname));
+    }
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, []);
+
+  // Update document title, meta description, and canonical link per route
+  useEffect(() => {
+    const meta = ROUTE_META[route];
+    document.title = meta.title;
+
+    const descriptionEl = document.querySelector('meta[name="description"]');
+    if (descriptionEl) {
+      descriptionEl.setAttribute("content", meta.description);
+    }
+
+    const canonicalEl = document.querySelector('link[rel="canonical"]');
+    if (canonicalEl) {
+      canonicalEl.setAttribute("href", meta.canonical);
+    }
+  }, [route]);
 
   const handleCopyEmail = useCallback(() => {
     navigator.clipboard?.writeText("hello@subpane.com").catch(() => {});
@@ -41,9 +120,15 @@ export default function App() {
       {/* Subtle fixed SVG film grain overlay */}
       <div className="grain-overlay" aria-hidden="true" />
 
-      <Navbar onOpenCommand={() => setCommandOpen(true)} />
+      <Navbar onOpenCommand={() => setCommandOpen(true)} onNavigate={navigate} />
 
       <main>
+        {route === "/privacy" ? (
+          <PrivacyPage onNavigate={navigate} />
+        ) : route === "/terms" ? (
+          <TermsPage onNavigate={navigate} />
+        ) : (
+          <>
         {/* 1. Hero — Massive Type + Oversized Interlocking S Watermark */}
         <section className="relative overflow-hidden border-b border-hairline">
           <SubpaneWatermark />
@@ -258,60 +343,18 @@ export default function App() {
             </Reveal>
           </div>
         </section>
+          </>
+        )}
       </main>
 
-      <Footer
-        onOpenLegal={() => setActiveInfo("legal")}
-        onOpenPrivacy={() => setActiveInfo("privacy")}
-      />
+      <Footer onNavigate={navigate} />
 
       <CommandModal
         open={commandOpen}
         onClose={() => setCommandOpen(false)}
         onCopyEmail={handleCopyEmail}
-        onOpenLegal={() => setActiveInfo("legal")}
-        onOpenPrivacy={() => setActiveInfo("privacy")}
+        onNavigate={navigate}
       />
-
-      <InfoModal
-        open={activeInfo === "legal"}
-        title="Legal"
-        onClose={() => setActiveInfo(null)}
-      >
-        <p>
-          Subpane is an independent software studio operating{" "}
-          <strong className="text-ink">subpane.com</strong> and its listed products. Each product
-          maintains its own terms of service.
-        </p>
-        <p>
-          Legal inquiries:{" "}
-          <a
-            href="mailto:legal@subpane.com"
-            className="font-mono text-ink underline underline-offset-4"
-          >
-            legal@subpane.com
-          </a>
-        </p>
-      </InfoModal>
-
-      <InfoModal
-        open={activeInfo === "privacy"}
-        title="Privacy"
-        onClose={() => setActiveInfo(null)}
-      >
-        <p>
-          subpane.com uses no cookies, no third-party trackers, and no analytics beacons.
-        </p>
-        <p>
-          Questions:{" "}
-          <a
-            href="mailto:legal@subpane.com"
-            className="font-mono text-ink underline underline-offset-4"
-          >
-            legal@subpane.com
-          </a>
-        </p>
-      </InfoModal>
     </div>
   );
 }
