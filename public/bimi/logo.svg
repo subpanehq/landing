@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg version="1.2" baseProfile="tiny-ps" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <title>Subpane</title>
+  <rect width="512" height="512" fill="#08080A"/>
+  <g transform="translate(3.045811 0)" fill="none" stroke="#F5F5F4" stroke-width="6" stroke-linecap="square">
+    <g transform="matrix(4.969241 0 0 5.692753 4.492146 -28.637668)">
+      <path d="M84,34L84,16L16,16L16,44L84,44L84,84L16,84L16,66"/>
+    </g>
+    <g transform="matrix(4.969241 0 0 5.692753 4.492146 -28.637668)">
+      <path d="M72,34L72,28L28,28L28,56L72,56L72,72L28,72L28,66"/>
+    </g>
+  </g>
+</svg>
