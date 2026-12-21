@@ -1,6 +1,6 @@
 # subpane.com
 
-Open-source landing page for [Subpane](https://subpane.com) — an independent software studio building focused web tools.
+Public source code for [Subpane](https://subpane.com) — an independent software studio building focused web tools.
 
 ## What's inside
 
@@ -33,6 +33,10 @@ docker compose up --build
 ```
 
 For Cloudflare Pages or Netlify, `public/_redirects` handles the SPA fallback (`/* /index.html 200`).
+
+## License
+
+All rights reserved. This repository is public for reference only and is not licensed for reuse or redistribution.
 
 ## Contact
 
