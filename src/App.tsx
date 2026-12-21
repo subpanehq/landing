@@ -12,11 +12,15 @@ import { Reveal } from "./components/Reveal";
 import { SubpaneWatermark } from "./components/SubpaneWatermark";
 import { PRODUCTS, RECENT_LOG } from "./data/studio";
 import { PrivacyPage } from "./pages/PrivacyPage";
+import { StatusPage } from "./pages/StatusPage";
 import { TermsPage } from "./pages/TermsPage";
 
-type RoutePath = "/" | "/privacy" | "/terms";
+type RoutePath = "/" | "/privacy" | "/terms" | "/404";
 
-const ROUTE_META: Record<RoutePath, { title: string; description: string; canonical: string }> = {
+const ROUTE_META: Record<
+  RoutePath,
+  { title: string; description: string; canonical?: string; noindex?: boolean }
+> = {
   "/": {
     title: "Subpane — Independent Software Studio",
     description:
@@ -35,13 +39,19 @@ const ROUTE_META: Record<RoutePath, { title: string; description: string; canoni
       "Terms of Service governing access to and use of subpane.com and Subpane SSO (sso.subpane.com).",
     canonical: "https://subpane.com/terms",
   },
+  "/404": {
+    title: "Page not found — Subpane",
+    description: "The page you requested could not be found on subpane.com.",
+    noindex: true,
+  },
 };
 
 function normalizePath(pathname: string): RoutePath {
   const cleaned = pathname.replace(/\/+$/, "") || "/";
+  if (cleaned === "/") return "/";
   if (cleaned === "/privacy") return "/privacy";
   if (cleaned === "/terms") return "/terms";
-  return "/";
+  return "/404";
 }
 
 export default function App() {
@@ -93,7 +103,23 @@ export default function App() {
 
     const canonicalEl = document.querySelector('link[rel="canonical"]');
     if (canonicalEl) {
-      canonicalEl.setAttribute("href", meta.canonical);
+      if (meta.canonical) {
+        canonicalEl.setAttribute("href", meta.canonical);
+      } else {
+        canonicalEl.setAttribute("href", `https://subpane.com${window.location.pathname}`);
+      }
+    }
+
+    let robotsEl = document.querySelector('meta[name="robots"]');
+    if (meta.noindex) {
+      if (!robotsEl) {
+        robotsEl = document.createElement("meta");
+        robotsEl.setAttribute("name", "robots");
+        document.head.appendChild(robotsEl);
+      }
+      robotsEl.setAttribute("content", "noindex");
+    } else if (robotsEl) {
+      robotsEl.remove();
     }
   }, [route]);
 
@@ -127,6 +153,21 @@ export default function App() {
           <PrivacyPage onNavigate={navigate} />
         ) : route === "/terms" ? (
           <TermsPage onNavigate={navigate} />
+        ) : route === "/404" ? (
+          <StatusPage
+            code="404"
+            title="Page not found."
+            description={
+              <>
+                We looked everywhere at{" "}
+                <span className="font-mono text-ink">{window.location.pathname}</span>. Turns out
+                we really did keep it minimal—there&rsquo;s nothing here.
+              </>
+            }
+            primaryAction={{ label: "Back to home", href: "/" }}
+            secondaryAction={{ label: "hello@subpane.com", href: "mailto:hello@subpane.com" }}
+            onNavigate={navigate}
+          />
         ) : (
           <>
         {/* 1. Hero — Massive Type + Oversized Interlocking S Watermark */}
