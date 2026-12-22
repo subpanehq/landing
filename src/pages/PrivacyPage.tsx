@@ -46,7 +46,7 @@ export function PrivacyPage({ onNavigate }: PrivacyPageProps) {
         </a>
         ), <strong className="font-medium text-ink">slashbill</strong> (
         <span className="font-mono text-ink">slashbill.co</span>), and{" "}
-        <strong className="font-medium text-ink">paypane</strong>—may maintain separate,
+        <strong className="font-medium text-ink">kintpay</strong>—may maintain separate,
         product-specific privacy policies that govern data processed inside those products.
       </p>
 
@@ -266,7 +266,7 @@ export function PrivacyPage({ onNavigate }: PrivacyPageProps) {
           <strong className="font-medium text-ink">Authorized Subpane products &amp; apps:</strong>{" "}
           When you sign in to a product (e.g., <span className="font-mono text-ink">onbree</span>,{" "}
           <span className="font-mono text-ink">slashbill</span>,{" "}
-          <span className="font-mono text-ink">paypane</span>) using Subpane SSO, we pass only the
+          <span className="font-mono text-ink">kintpay</span>) using Subpane SSO, we pass only the
           identity claims required by that application (such as your user ID, email, and name).
         </li>
         <li>

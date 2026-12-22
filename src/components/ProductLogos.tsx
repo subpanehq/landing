@@ -49,15 +49,25 @@ export function SlashbillMarqueeLogo() {
   );
 }
 
-export function PaypaneMarqueeLogo() {
+export function KintpayMarqueeLogo() {
   return (
     <span className="marquee-logo group/logo inline-flex h-11 items-center gap-2.5 text-muted/65 transition-colors duration-200 ease-editorial hover:text-ink">
-      <span
-        className="block h-2 w-2 shrink-0 rounded-full bg-current transition-colors duration-200 ease-editorial group-hover/logo:bg-[#F59E0B]"
-        aria-hidden="true"
-      />
-      <span className="block -translate-y-[3px] font-display text-[32px] font-medium leading-none tracking-[-0.035em] sm:text-[36px]">
-        paypane
+      <span className="relative block h-[22px] w-[36px] shrink-0">
+        <img
+          src="/logo/kintpay-mark.svg"
+          alt=""
+          className="absolute inset-0 block h-full w-full opacity-70 transition-opacity duration-200 ease-editorial group-hover/logo:opacity-0"
+          draggable={false}
+        />
+        <img
+          src="/logo/kintpay-mark-color.svg"
+          alt=""
+          className="absolute inset-0 block h-full w-full opacity-0 transition-opacity duration-200 ease-editorial group-hover/logo:opacity-100"
+          draggable={false}
+        />
+      </span>
+      <span className="block -translate-y-[1px] font-display text-[32px] font-medium leading-none tracking-[-0.035em] sm:text-[36px]">
+        kintpay
       </span>
     </span>
   );

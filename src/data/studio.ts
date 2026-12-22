@@ -55,11 +55,11 @@ export const PRODUCTS: Product[] = [
     ],
   },
   {
-    id: "paypane",
-    name: "paypane",
+    id: "kintpay",
+    name: "kintpay",
     status: "Coming soon",
-    accent: "#F59E0B",
-    accentRgb: "245, 158, 11",
+    accent: "#00C896",
+    accentRgb: "0, 200, 150",
     summary:
       "Customizable non-custodial crypto checkout.",
     details: [
@@ -90,8 +90,8 @@ export const RECENT_LOG: LogEntry[] = [
   },
   {
     date: "2026.09",
-    label: "paypane",
-    accent: "#F59E0B",
+    label: "kintpay",
+    accent: "#00C896",
     note: "Non-custodial checkout architecture underway.",
   },
 ];

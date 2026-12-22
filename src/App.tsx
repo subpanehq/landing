@@ -4,7 +4,7 @@ import { Footer } from "./components/Footer";
 import { Navbar } from "./components/Navbar";
 import {
   OnbreeMarqueeLogo,
-  PaypaneMarqueeLogo,
+  KintpayMarqueeLogo,
   SlashbillMarqueeLogo,
 } from "./components/ProductLogos";
 import { ProductRow } from "./components/ProductRow";
@@ -24,7 +24,7 @@ const ROUTE_META: Record<
   "/": {
     title: "Subpane — Independent Software Studio",
     description:
-      "Subpane is an independent software studio building focused web tools: onbree, slashbill, and paypane.",
+      "Subpane is an independent software studio building focused web tools: onbree, slashbill, and kintpay.",
     canonical: "https://subpane.com/",
   },
   "/privacy": {
@@ -185,7 +185,7 @@ export default function App() {
             <div className="mt-12 flex flex-col justify-between gap-8 border-t border-hairline pt-8 md:mt-16 md:flex-row md:items-end">
               <p className="max-w-md text-base leading-relaxed text-secondary sm:text-lg">
                 Subpane is an independent studio building focused web tools—onbree, slashbill, and
-                paypane. No bloat, no noise, no dark patterns.
+                kintpay. No bloat, no noise, no dark patterns.
               </p>
 
               <div className="flex flex-wrap items-center gap-5">
@@ -228,7 +228,7 @@ export default function App() {
                     </span>
                     <span className="block h-px w-8 shrink-0 bg-white/15 sm:w-10" aria-hidden="true" />
                     <span className="flex h-11 items-center px-8 sm:px-12">
-                      <PaypaneMarqueeLogo />
+                      <KintpayMarqueeLogo />
                     </span>
                     <span className="block h-px w-8 shrink-0 bg-white/15 sm:w-10" aria-hidden="true" />
                   </div>

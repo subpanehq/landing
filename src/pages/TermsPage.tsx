@@ -38,7 +38,7 @@ export function TermsPage({ onNavigate }: TermsPageProps) {
         agree, do not use the Services. Individual products operated by Subpane (such as{" "}
         <strong className="font-medium text-ink">onbree</strong>,{" "}
         <strong className="font-medium text-ink">slashbill</strong>, and{" "}
-        <strong className="font-medium text-ink">paypane</strong>) may maintain separate terms that
+        <strong className="font-medium text-ink">kintpay</strong>) may maintain separate terms that
         govern your use of those specific products.
       </p>
 

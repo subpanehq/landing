@@ -107,7 +107,7 @@ export function ProductRow({ product }: ProductRowProps) {
             </div>
           </div>
         ) : (
-          /* Clean editorial rows with no empty placeholders (slashbill, paypane) */
+          /* Clean editorial rows with no empty placeholders (slashbill, kintpay) */
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start lg:gap-12">
             <div className="flex flex-col gap-4 lg:col-span-5">
               <div className="inline-flex w-fit items-center gap-2 text-xs font-medium text-secondary">
