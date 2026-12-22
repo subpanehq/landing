@@ -1,27 +1,25 @@
 /**
- * Monotone-until-hover product logos loaded directly from ready .svg files
- * in /public/logo/ (no inline SVG paths).
+ * Monotone-until-hover product logos loaded directly from ready .svg lockup files
+ * in /public/logo/ (all text outlined to paths, zero external font dependencies).
  */
 
 export function OnbreeMarqueeLogo() {
   return (
-    <span className="marquee-logo group/logo inline-flex h-11 items-center gap-2.5 text-muted/65 transition-colors duration-200 ease-editorial hover:text-ink">
-      <span className="relative block h-[30px] w-[28px] shrink-0">
+    <span className="marquee-logo group/logo inline-flex h-11 items-center">
+      <span className="relative block h-[31px] w-[133px] shrink-0 sm:h-[34px] sm:w-[146px]">
         <img
-          src="/logo/onbree-mark.svg"
-          alt=""
+          src="/logo/onbree-logo.svg"
+          alt="onbree"
           className="absolute inset-0 block h-full w-full opacity-70 transition-opacity duration-200 ease-editorial group-hover/logo:opacity-0"
           draggable={false}
         />
         <img
-          src="/logo/onbree-mark-color.svg"
+          src="/logo/onbree-logo-color.svg"
           alt=""
+          aria-hidden="true"
           className="absolute inset-0 block h-full w-full opacity-0 transition-opacity duration-200 ease-editorial group-hover/logo:opacity-100"
           draggable={false}
         />
-      </span>
-      <span className="block -translate-y-[1px] font-display text-[32px] font-medium leading-none tracking-[-0.035em] sm:text-[36px]">
-        onbree
       </span>
     </span>
   );
@@ -51,23 +49,21 @@ export function SlashbillMarqueeLogo() {
 
 export function KintpayMarqueeLogo() {
   return (
-    <span className="marquee-logo group/logo inline-flex h-11 items-center gap-2.5 text-muted/65 transition-colors duration-200 ease-editorial hover:text-ink">
-      <span className="relative block h-[22px] w-[36px] shrink-0">
+    <span className="marquee-logo group/logo inline-flex h-11 items-center">
+      <span className="relative block h-[29px] w-[176px] shrink-0 translate-y-[1px] sm:h-[32px] sm:w-[194px]">
         <img
-          src="/logo/kintpay-mark.svg"
-          alt=""
+          src="/logo/kintpay-logo.svg"
+          alt="kintpay"
           className="absolute inset-0 block h-full w-full opacity-70 transition-opacity duration-200 ease-editorial group-hover/logo:opacity-0"
           draggable={false}
         />
         <img
-          src="/logo/kintpay-mark-color.svg"
+          src="/logo/kintpay-logo-color.svg"
           alt=""
+          aria-hidden="true"
           className="absolute inset-0 block h-full w-full opacity-0 transition-opacity duration-200 ease-editorial group-hover/logo:opacity-100"
           draggable={false}
         />
-      </span>
-      <span className="block -translate-y-[1px] font-display text-[32px] font-medium leading-none tracking-[-0.035em] sm:text-[36px]">
-        kintpay
       </span>
     </span>
   );
