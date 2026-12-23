@@ -56,11 +56,13 @@ export function ProductRow({ product }: ProductRowProps) {
                   <span className="text-ink">{product.status}</span>
                 </div>
 
-                <h3
-                  className="font-display font-medium tracking-[-0.04em] text-ink transition-transform duration-200 ease-editorial group-hover:translate-x-1"
-                  style={{ fontSize: "clamp(46px, 6vw, 76px)", lineHeight: 0.96 }}
-                >
-                  {product.name}
+                <h3 className="transition-transform duration-200 ease-editorial group-hover:translate-x-1">
+                  <img
+                    src={product.logo}
+                    alt={product.name}
+                    className={`block ${product.logoClassName}`}
+                    draggable={false}
+                  />
                 </h3>
               </div>
 
@@ -119,11 +121,13 @@ export function ProductRow({ product }: ProductRowProps) {
                 <span className="text-muted">{product.status}</span>
               </div>
 
-              <h3
-                className="font-display font-medium tracking-[-0.04em] text-ink transition-transform duration-200 ease-editorial group-hover:translate-x-1"
-                style={{ fontSize: "clamp(44px, 5.5vw, 72px)", lineHeight: 0.96 }}
-              >
-                {product.name}
+              <h3 className="transition-transform duration-200 ease-editorial group-hover:translate-x-1">
+                <img
+                  src={product.logo}
+                  alt={product.name}
+                  className={`block ${product.logoClassName}`}
+                  draggable={false}
+                />
               </h3>
             </div>
 

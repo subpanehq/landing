@@ -6,6 +6,8 @@ export interface Product {
   status: ProductStatus;
   accent: string;
   accentRgb: string;
+  logo: string;
+  logoClassName: string;
   url?: string;
   domain?: string;
   screenshot?: string;
@@ -28,6 +30,8 @@ export const PRODUCTS: Product[] = [
     status: "Live",
     accent: "#F43F5E",
     accentRgb: "244, 63, 94",
+    logo: "/logo/onbree-logo-color.svg?v=2",
+    logoClassName: "h-12 w-auto max-w-full sm:h-[56px]",
     url: "https://onbree.com",
     domain: "onbree.com",
     screenshot: "/screenshots/onbree.png",
@@ -46,6 +50,8 @@ export const PRODUCTS: Product[] = [
     status: "Coming soon",
     accent: "#10B981",
     accentRgb: "16, 185, 129",
+    logo: "/logo/slashbill-logo-color.svg",
+    logoClassName: "h-12 w-auto max-w-full sm:h-[58px]",
     summary:
       "Straightforward invoicing and billing workflows without accounting bloat.",
     details: [
@@ -60,6 +66,8 @@ export const PRODUCTS: Product[] = [
     status: "Coming soon",
     accent: "#00C896",
     accentRgb: "0, 200, 150",
+    logo: "/logo/kintpay-logo-color.svg?v=2",
+    logoClassName: "h-10 w-auto max-w-full sm:h-[48px]",
     summary:
       "Customizable non-custodial crypto checkout.",
     details: [
